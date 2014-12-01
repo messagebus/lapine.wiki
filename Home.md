@@ -2,5 +2,6 @@ Lapine is a micro-framework for producing and consuming messages through a Rabbi
 
 ## Getting started
 
-* [[Creating a Producer|ProducerIntro]]
-* [[Creating a Consumer|ConsumerIntro]]
+* [[Basic Configuration]]
+* [[Creating a Producer]]
+* [[Creating a Consumer]]
