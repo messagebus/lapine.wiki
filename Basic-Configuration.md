@@ -1,6 +1,6 @@
-Lapine decouples Producer from Consumer configuration. When using Lapine, messages will be produced synchronously, using the [[bunny gem|https://github.com/ruby-amqp/bunny]]. A consumer process uses the [[amqp gem|https://github.com/ruby-amqp/amqp]] to pull messages out of exchange and dispatch them to your own worker classes.
+Lapine decouples Publisher from Consumer configuration. When using Lapine, messages will be produced synchronously, using the [[bunny gem|https://github.com/ruby-amqp/bunny]]. A consumer process uses the [[amqp gem|https://github.com/ruby-amqp/amqp]] to pull messages out of exchange and dispatch them to your own worker classes.
 
-## Producer Configuration
+## Publisher Configuration
 
 Before sending messages using a producer class, connections and exchanges must be registered with Lapine. Your producer class will use an exchange, which in turn will use a registered connection.
 
