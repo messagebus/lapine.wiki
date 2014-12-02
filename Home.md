@@ -6,6 +6,10 @@ Lapine is a micro-framework for producing and consuming messages through a Rabbi
 * [[Creating a Publisher]]
 * [[Creating a Consumer]]
 
+## Productionizing
+
+* [[Log Rotation]]
+
 ## Testing
 
 * [[Testing a Publisher]]
