@@ -10,6 +10,8 @@ The Lapine consumer daemon is small and responsible for two things: receiving me
 
 ### Can I use [X] to [publish/consume] messages
 
-Yes. Use whatever you like. The nice thing about using a message broker to asynchronous communication is that the different parts are decoupled. Use nodejs to write your own consumers. Publish messages from Java processes. You can do whatever you need to do.
+Yes.
+
+Use whatever you like. The nice thing about using a message broker to asynchronous communication is that the different parts are decoupled. Use nodejs to write your own consumers. Publish messages from Java processes. You can do whatever you need to do.
 
 The only constraint is that Lapine publishers expect to convert a hash of data into a JSON payload. Lapine consumers should expect to receive JSON and convert it into a hash.
