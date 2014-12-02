@@ -2,7 +2,7 @@ When testing a consumer message hander, there are at least two options:
 * trust Lapine, and unit test without RabbitMQ
 * write integration tests that publish messages to RabbitMQ, then test the end results
 
-For information on testing consumers, see [[Testing a Producer]]
+For information on testing consumers, see [[Testing a Publisher]]
 
 ## Writing unit tests
 
