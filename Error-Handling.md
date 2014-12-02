@@ -1,5 +1,7 @@
 ## Consumer Handlers
 
+*TODO: the consumer runner should be rewritten as a set of middleware, in which case custom error handlers can be written as custom middleware.*
+
 When dispatching messages to handlers, errors may occur for various reasons. At the moment, error handling is extremely simple.
 
 * All errors are caught
