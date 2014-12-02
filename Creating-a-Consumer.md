@@ -2,7 +2,7 @@ The Lapine consumer process registers queues in RabbitMQ exchanges. Messages pub
 
 See [[Basic Configuration]] for general info on configuring the Lapine consumer.
 
-## Running a consumer
+## Running the consumer daemon
 
 The Lapine consumer must be run with a `--config` file specified. Other flags are optional.
 
@@ -15,6 +15,8 @@ To see all available command line options, run:
 ```bash
 bundle exec lapine consume --help
 ```
+
+The Lapine consumer process does not currently include built-in daemonization. When running under an init system, background it with `&`.
 
 ## Configuring topics, queues and handlers
 
