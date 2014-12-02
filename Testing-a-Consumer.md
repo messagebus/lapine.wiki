@@ -6,7 +6,7 @@ For information on testing consumers, see [[Testing a Publisher]]
 
 ## Writing unit tests
 
-Consumer handlers must define a `#handle_lapine_payload` method, which you can easily integration test without publishing messages to RabbitMQ.
+Consumer handlers must define a `#handle_lapine_payload` method, which you can easily test without publishing messages to RabbitMQ.
 
 ```ruby
 class MyHandler
