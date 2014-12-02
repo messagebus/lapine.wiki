@@ -2,7 +2,7 @@ The Lapine consumer process accepts an optional `--logfile` parameter. When this
 
 Note that if `logfile` is not configured, the consumer daemon will write its logs to `STDOUT`. In this case, be very careful to ensure that your init system handles log rotation correctly.
 
-## How do I know if I've screwed up log rotation?
+## How do I know if log rotation is broken?
 
 Imagine, if you will, that Lapine is configured to write its log files to `/var/log/lapine-consumer.log`, and that your system's log rotation service is configured to rotate it daily to `/var/log/lapine-consumer.log.$DATE`. If after log rotation, no more log statements appear in `/var/log/lapine-consumer.log`, chances are that you have a problem. Log rotation may be configured to move the original file, then create a new file in its old location. Check the most recent `/var/log/lapine-consumer.log.$DATE` file to ensure that new log statements are not being written there.
 
