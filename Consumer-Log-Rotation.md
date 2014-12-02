@@ -1,1 +1,1 @@
-The Lapine consumer process accepts an optional `logfile` parameter. When this is set, the file descriptor is never re-opened. For this reason, a copy-truncate policy should be used when rotating the consumer log, to ensure that the file descriptor does not "follow" the rotated log file.
+The Lapine consumer process accepts an optional `--logfile` parameter. When this is set, the file descriptor is never re-opened. For this reason, a copy-truncate policy should be used when rotating the consumer log, to ensure that the file descriptor does not "follow" the rotated log file.
