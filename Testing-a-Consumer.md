@@ -75,6 +75,8 @@ Take note of a few things:
 
 **Messages are published inside of an EventMachine timer.** This is because inside the runner, queues are defined inside an `EventMachine.run` block. If the messages are published in-line, there is a race condition where messages may be published *before* queues are registered. When this race condition is triggered, RabbitMQ will accept the message, see that there are no queues in which to write it, then throw it away. By publishing in a timer, we are waiting for the queues to be registered before we publish the message.
 
+**We stop EventMachine after a few seconds.** Otherwise the run loop will never exit. Because of the potential for race conditions between the test thread and the runner's run loop, we need to wait for a while to ensure that the runner wakes up and does its work.
+
 **We configure the runner to throw away log messages.** By default, the runner logs to STDOUT. It can be extremely annoying when unnecessary log data clutters up your test runs, so we tell Lapine to throw away log messages.
 
 **We pass --transient to the runner.** This tells Lapine that any queues registered should be done so with `auto_delete: true`. Otherwise queues will persist after the test completes.
