@@ -26,6 +26,7 @@ Lapine.add_exchange 'efrafa.topic',
 
 This can be added in a Rails initializer, for instance `config/initializers/lapine.rb`.
 
+See [[Creating-a-Publisher]] for information on creating publisher classes.
 
 ## Consumer Configuration
 
@@ -58,3 +59,4 @@ Connection properties all have basic defaults, and are overridden by options pas
 
 If Rails is present in the application bundle, Lapine will attempt to load Rails. If not, you may use the optional `require` key in your configuration file to require necessary files.
 
+See [[Creating-a-Consumer]] for information on how to create consumer handlers.
