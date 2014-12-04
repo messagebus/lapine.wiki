@@ -9,13 +9,13 @@ namespace :lapine do
   VHOSTS = %w(/my.development /my.test)
 
   task :reset do
-    sh 'rabbitmqadmin declare user name=#{USERNAME} password=#{PASSWORD} tags=administrator'
+    sh 'rabbitmqadmin declare user name=feeds password=guest tags=administrator'
 
     VHOSTS.each do |vhost|
-      unless system("rabbitmqctl list_vhosts | grep -c #{vhost} > /dev/null")
-        sh "rabbitmqctl add_vhost #{vhost}"
+      unless system("rabbitmqadmin list vhosts | grep -c #{vhost} > /dev/null")
+        sh "rabbitmqadmin declare vhost name=#{vhost}"
       end
-      sh "rabbitmqctl set_permissions -p #{vhost} feeds '.*' '.*' '.*'"
+      sh "rabbitmqadmin declare permission vhost=#{vhost} user=#{USERNAME} configure='.*' write='.*' read='.*'"
       sh "rabbitmqadmin declare exchange name=wnl.topic type=topic --vhost=#{vhost} --username=#{USERNAME} --password=#{PASSWORD}"
     end
   end
