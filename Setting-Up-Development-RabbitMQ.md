@@ -9,7 +9,7 @@ namespace :lapine do
   VHOSTS = %w(/my.development /my.test)
 
   task :reset do
-    sh 'rabbitmqadmin declare user name=feeds password=guest tags=administrator'
+    sh 'rabbitmqadmin declare user name=#{USERNAME} password=#{PASSWORD} tags=administrator'
 
     VHOSTS.each do |vhost|
       unless system("rabbitmqadmin list vhosts | grep -c #{vhost} > /dev/null")
