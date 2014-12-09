@@ -22,12 +22,12 @@ RSpec.configure do |config|
 end
 ```
 
-This defines rspec tags that stub out the RabbitMQ layer. From here, you can bind a fake queue to the real exchange, then test that messages are published onto that fake queue.
+This defines rspec tags that stub out the RabbitMQ layer. From here, you can bind a fake queue to the real exchange, then test that messages are published onto that fake queue. **VERY IMPORTANT:** the queue needs to be instantiated **BEFORE** any messages are published, otherwise the fake exchange will act very much like RabbitMQ, ie it will throw the message away.
 
 ```ruby
 RSpec.describe MyPublisher, fake_rabbit: true do
   let(:exchange) { Lapine.find_exchange('my.topic') }
-  let(:queue) { exchange.channel.queue.bind(exchange) }
+  let!(:queue) { exchange.channel.queue.bind(exchange) }
 
   describe 'publishing' do
     it 'adds a message to a queue' do
