@@ -14,6 +14,7 @@ Lapine is a micro-framework for producing and consuming messages through a Rabbi
 * [[Ruby Version Support]]
 * [[Signal Handling]]
 * [[Consumer Log Rotation]]
+* [[Naming Queues]]
 
 ## Testing
 
