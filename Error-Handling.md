@@ -24,11 +24,13 @@ if defined?(Lapine::Consumer::Dispatcher)
 
   Lapine::Consumer::Dispatcher.error_handler = ->(e, data, metadata) {
     metadata_hash = metadata.to_hash
+
     lapine_error.log.error "[#{Time.now.utc}] [#{metadata.routing_key}] " \
       "Lapine error: #{e.class.name}: #{e.message}\n" \
       "  payload: #{data}\n" \
       "  metadata: #{metadata_hash}\n" \
       "    #{e.backtrace.join("\n    ")}"
+
     NewRelic::Agent.notice_error(e,
       payload: data, 
       metadata: metadata_hash,
