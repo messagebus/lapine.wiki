@@ -20,7 +20,10 @@ If the dispatcher raises an error while unpacking the JSON payload, then `data` 
 ```ruby
 require 'lapine/consumer/dispatcher'
 
-Lapine::Consumer::Dispatcher.error_handler = ->(e, data) {
-  NewRelic::Agent.notice_error(e, custom_params: data)
+Lapine::Consumer::Dispatcher.error_handler = ->(e, data, metadata) {
+  NewRelic::Agent.notice_error(e,
+    payload: data, 
+    metadata: metadata.to_hash,
+    routing_key: metadata.routing_key)
 }
 ```
