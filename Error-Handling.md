@@ -13,7 +13,7 @@ This means that error states can be extremely confusing. One might expect that e
 
 ### Errors are run through a configurable error handler
 
-The default error handler just logs messages to the configured `logfile`. A custom error handler allows for different behavior. An error handler just needs to respond to `call`, with the arguments `error` and `data`.
+The default error handler just logs messages to `$stderr`. A custom error handler allows for different behavior. An error handler just needs to respond to `call`, with the arguments `error`, `data` and `metadata`.
 
 If the dispatcher raises an error while unpacking the JSON payload, then `data` will be the raw payload as a string. If the dispatcher raises any other error, then the unpacked payload will be sent to the error handler.
 
