@@ -11,7 +11,8 @@ Lapine.add_connection 'my-connection', {
   host: 'my-rabbitmq.mine.com',
   port: 5672,
   user: 'rabbit',
-  password: 'meow'
+  password: 'meow',
+  heartbeat: 30
 }
 ```
 
