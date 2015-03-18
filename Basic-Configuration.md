@@ -16,6 +16,8 @@ Lapine.add_connection 'my-connection', {
 }
 ```
 
+The second argument is a hash that is passed to the Bunny gem when a connection to RabbitMQ is lazily instantiated.
+
 The first argument is an arbitrary name, which is used when registering an exchange:
 
 ```ruby
