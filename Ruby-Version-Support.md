@@ -1,1 +1,1 @@
-Lapine currently only supports MRI.
+Lapine currently only supports MRI. Internally, it uses Ruby 2 hash syntax, so will only work on Ruby 1.9.3 or greater.
