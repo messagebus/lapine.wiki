@@ -56,7 +56,7 @@ You can define middleware that is initialized with application-specific configur
 
 ```ruby
 class MyConfigurableMiddleware
-  def initialize(app, options)
+  def initialize(app, options = {})
     @app = app
     @options = options
   end
