@@ -49,3 +49,27 @@ The default consumer middleware is as follows:
 * MessageAckHandler - acknowledges the message in RabbitMQ after processing
 * ErrorHandler - catches errors and runs through the dispatcher [[Error Handling]]
 * JsonDecoder - converts the `payload` into `decoded_payload`
+
+## Middleware with configuration
+
+You can define middleware that is initialized with application-specific configuration:
+
+```ruby
+class MyConfigurableMiddleware
+  def initialize(app, options)
+    @app = app
+    @options = options
+  end
+
+  def call(message)
+    message.merge(options)
+    @app.call(message)
+  end
+end
+```
+
+Then register it:
+
+```ruby
+Lapine::Consumer::Middleware.add MyMiddleware, {foo: 'bar'}
+```
