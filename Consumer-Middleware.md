@@ -1,5 +1,7 @@
 The Lapine consumer process is built around a middleware stack, similar to Rack.
 
+## Defining Middleware
+
 Middleware classes are created as follows:
 
 ```ruby
@@ -30,6 +32,17 @@ def call(message)
   message[:foo] = 'bar'
 end
 ```
+
+## Registering Middleware
+
+```ruby
+Lapine::Consumer::Middleware.add MyMiddleware
+Lapine::Consumer::Middleware.add_before MyMiddleware, MyOtherMiddleware
+Lapine::Consumer::Middleware.add_after MyMiddleware, AnotherMiddleware
+Lapine::Consumer::Middleware.delete MyMiddleware
+```
+
+## Existing Middleware
 
 The default consumer middleware is as follows:
 
