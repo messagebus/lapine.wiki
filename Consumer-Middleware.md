@@ -1,0 +1,38 @@
+The Lapine consumer process is built around a middleware stack, similar to Rack.
+
+Middleware classes are created as follows:
+
+```ruby
+class MyLapineMiddleware
+  def initialize(app)
+    @app = app
+  end
+
+  def call(message)
+    @app.call(message)
+  end
+end
+```
+
+You can do work before or after calling through to the rest of the middleware stack.
+
+The message passed into the `#call` method is a `Lapine::Consumer::Message`, which is a glorified Hash. It responds to the following methods:
+
+* `#payload` - the raw JSON payload as a String
+* `#decoded_payload` - the payload converted into a Hash
+* `#metadata` - message metadata passed in from the `ruby-amqp` gem
+* `#logger`
+
+Messages can be added to with arbitrary data as you would with a Hash:
+
+```ruby
+def call(message)
+  message[:foo] = 'bar'
+end
+```
+
+The default consumer middleware is as follows:
+
+* MessageAckHandler - acknowledges the message in RabbitMQ after processing
+* ErrorHandler - catches errors and runs through the dispatcher [[Error Handling]]
+* JsonDecoder - converts the `payload` into `decoded_payload`
