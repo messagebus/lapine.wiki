@@ -56,6 +56,13 @@ queues:
    routing_key: *
    handlers:
      - MyHandler
+
+delete_queues:
+ - q: my-old-queue
+   topic: efrafa.topic
+   routing_key: *
+   handlers:
+     - MyHandler
 ```
 
 Connection properties all have basic defaults, and are overridden by options passed on the command line.
@@ -63,3 +70,26 @@ Connection properties all have basic defaults, and are overridden by options pas
 If Rails is present in the application bundle, Lapine will attempt to load Rails. If not, you may use the optional `require` key in your configuration file to require necessary files.
 
 See [[Creating a Consumer]] for information on how to create consumer handlers.
+
+### delete_queues
+
+When refactoring consumer code, queues and bindings may change for a variety of reasons. Lapine allows you to delete old queues as a part of a new deployment.
+
+```yaml
+delete_queues:
+ - q: old-queue-name
+   topic: my.topic
+   routing_key: *
+   handlers:
+     - MyHandler
+```
+
+Note that this configuration includes the details for how to consumer messages. Lapine does the following when deleting queues:
+
+1. Subscribe to all messages on the queue
+2. Unbind the queue from the exchange, to stop new messages from being added to it
+3. Drain the queue by dispatching messages to registered Handlers
+4. Delete the queue when all messages have been drained
+
+Unbinding a queue from a topic exchange requires that the original `routing_key` be used. Otherwise AMQP/RabbitMQ will not know which binding to deletes. Draining the queue requires that handlers be defined.
+
