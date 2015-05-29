@@ -44,12 +44,15 @@ connection:
   username: 'guest'
   password: 'guest'
 
+# require this file on daemon startup
 require:
  - lib/my_handler
 
+# list of available topic exchanges
 topics:
  - efrafa.topic
 
+# register these queues and create bindings
 queues:
  - q: my-handler
    topic: efrafa.topic
@@ -57,6 +60,7 @@ queues:
    handlers:
      - MyHandler
 
+# remove bindings, drain messages then delete these queues
 delete_queues:
  - q: my-old-queue
    topic: efrafa.topic
