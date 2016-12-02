@@ -42,3 +42,5 @@ RSpec.describe MyPublisher, fake_rabbit: true do
   end
 end
 ```
+
+Note that the `fake_rabbit: true` needs to be on the top level describe in order for RSpec to pick it up.
